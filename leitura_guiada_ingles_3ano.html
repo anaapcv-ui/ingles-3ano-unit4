@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📖 Leitura Guiada - Inglês 3º ano</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
+body { background: linear-gradient(135deg, #8ecae6 0%, #a7d96a 50%, #ffd166 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 900px; margin: 0 auto; }
+.voltar { display:inline-block; background:white; color:#3d7a2a; padding:8px 18px; border-radius:20px; text-decoration:none; font-weight:bold; margin-bottom:15px; box-shadow:0 4px 10px rgba(0,0,0,0.15); }
+
+.topo { background: white; border-radius: 25px; padding: 28px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.2); margin-bottom: 20px; border: 6px solid #118ab2; }
+.topo h1 { color: #0a6e90; font-size: 1.9em; margin-bottom: 6px; }
+.topo p { color: #666; }
+
+.barra-fora { background:white; border-radius:20px; padding:16px; margin-bottom:20px; box-shadow:0 8px 20px rgba(0,0,0,0.12); position:sticky; top:10px; z-index:50; }
+.barra-info { display:flex; justify-content:space-between; margin-bottom:8px; color:#555; font-weight:bold; }
+.barra-trilho { background:#e9eef2; border-radius:20px; height:22px; overflow:hidden; }
+.barra-cheia { background:linear-gradient(90deg,#06d6a0,#118ab2); height:100%; width:0%; transition:width 0.5s; border-radius:20px; }
+.estrelas { font-size:1.2em; }
+
+.bloco { background:white; border-radius:20px; margin-bottom:18px; box-shadow:0 10px 25px rgba(0,0,0,0.13); overflow:hidden; }
+.bloco-cabeca { padding:20px 22px; cursor:pointer; display:flex; align-items:center; gap:14px; color:white; font-weight:bold; }
+.bloco-cabeca .emoji { font-size:2em; } .bloco-cabeca .titulo { font-size:1.25em; flex:1; }
+.bloco-cabeca .seta { font-size:1.4em; transition:transform 0.3s; }
+.bloco.aberto .seta { transform:rotate(180deg); }
+.b1 .bloco-cabeca{ background:linear-gradient(135deg,#e63946,#c1121f);}
+.b2 .bloco-cabeca{ background:linear-gradient(135deg,#118ab2,#0a6e90);}
+.b3 .bloco-cabeca{ background:linear-gradient(135deg,#e76f51,#cc4f30);}
+.b4 .bloco-cabeca{ background:linear-gradient(135deg,#9b5de5,#7b3fc4);}
+.b5 .bloco-cabeca{ background:linear-gradient(135deg,#5fa844,#3d7a2a);}
+.bloco-corpo { max-height:0; overflow:hidden; transition:max-height 0.5s ease; }
+.bloco.aberto .bloco-corpo { max-height:3000px; }
+.bloco-conteudo { padding:22px; }
+
+.texto { color:#444; line-height:1.7; font-size:1.05em; margin-bottom:14px; }
+.balao { background:#f0f7ff; border-left:5px solid #118ab2; border-radius:12px; padding:12px 14px; margin:10px 0; display:flex; align-items:center; gap:12px; }
+.balao .fala { flex:1; }
+.balao .fala .en { font-weight:bold; color:#0a6e90; font-size:1.1em; }
+.balao .fala .pt { color:#888; font-size:0.92em; }
+.btn-som { background:#118ab2; color:white; border:none; width:42px; height:42px; border-radius:50%; font-size:1.2em; cursor:pointer; flex-shrink:0; }
+.btn-som:hover{ transform:scale(1.1); }
+
+.caixa-palavras { background:linear-gradient(135deg,#fff8e1,#ffe9b8); border-radius:14px; padding:16px; margin:16px 0; }
+.caixa-palavras h4 { color:#b5780a; margin-bottom:8px; }
+.caixa-palavras span { display:inline-block; background:white; border-radius:12px; padding:6px 12px; margin:4px; font-weight:bold; color:#7a5a1a; box-shadow:0 2px 5px rgba(0,0,0,0.08); }
+
+.pergunta { background:#f7faf2; border-radius:14px; padding:16px; margin:14px 0; border:2px solid #e0eccf; }
+.pergunta .q { font-weight:bold; color:#333; margin-bottom:12px; font-size:1.05em; }
+.opcoes { display:flex; flex-direction:column; gap:9px; }
+.opcao { background:white; border:2px solid #d5e3c4; border-radius:12px; padding:12px 14px; cursor:pointer; transition:all 0.2s; font-size:1em; text-align:left; }
+.opcao:hover{ background:#eef7e0; }
+.opcao.certo{ background:#d4f5dd; border-color:#06a77d; font-weight:bold; }
+.opcao.errado{ background:#fdd; border-color:#e63946; }
+.opcao:disabled{ cursor:default; }
+.feedback { margin-top:10px; padding:10px 12px; border-radius:10px; font-weight:bold; display:none; }
+.feedback.ok{ background:#d4f5dd; color:#06794f; display:block; }
+.feedback.no{ background:#ffe0e0; color:#c1121f; display:block; }
+
+.fim { background:white; border-radius:20px; padding:30px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.15); display:none; }
+.fim.show{ display:block; }
+.fim h2{ color:#3d7a2a; font-size:1.8em; margin-bottom:10px; }
+.fim a { display:inline-block; margin:8px; padding:14px 26px; border-radius:25px; color:white; text-decoration:none; font-weight:bold; }
+.fim .b1{ background:linear-gradient(135deg,#06d6a0,#2a9d8f);} .fim .b2{ background:linear-gradient(135deg,#ef476f,#c9184a);}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="voltar">← Voltar ao início</a>
+
+  <div class="topo">
+    <h1>📖 Leitura Guiada</h1>
+    <p>Vamos ler os diálogos da Unit 4 juntos, com áudio! Clique em cada bloco para abrir. 🔊</p>
+  </div>
+
+  <div class="barra-fora">
+    <div class="barra-info"><span>Seu progresso</span><span id="placar">0 / 12</span></div>
+    <div class="barra-trilho"><div class="barra-cheia" id="barra"></div></div>
+    <div class="estrelas" id="estrelas" style="margin-top:6px;"></div>
+  </div>
+
+  <!-- BLOCO 1 -->
+  <div class="bloco b1" id="bloco1">
+    <div class="bloco-cabeca" onclick="toggle('bloco1')">
+      <span class="emoji">🥕</span><span class="titulo">Bloco 1 — How many? / There are...</span><span class="seta">▼</span>
+    </div>
+    <div class="bloco-corpo"><div class="bloco-conteudo">
+      <p class="texto">Na fazenda tem muitas frutas e legumes! Para contar quantos são, usamos <b>"How many...?"</b> (Quantos...?) e respondemos com <b>"There are..."</b> (Há...).</p>
+      <div class="balao"><button class="btn-som" onclick="speak('How many peppers are there? There are three peppers.')">🔊</button><div class="fala"><div class="en">How many peppers are there? There are three peppers.</div><div class="pt">Quantos pimentões há? Há três pimentões.</div></div></div>
+      <div class="balao"><button class="btn-som" onclick="speak('How many carrots are there? There are five carrots.')">🔊</button><div class="fala"><div class="en">How many carrots are there? There are five carrots.</div><div class="pt">Quantas cenouras há? Há cinco cenouras.</div></div></div>
+      <div class="caixa-palavras"><h4>📦 Palavras importantes</h4>
+        <span>peppers = pimentões</span><span>potatoes = batatas</span><span>carrots = cenouras</span><span>onions = cebolas</span><span>beans = feijões</span><span>tomatoes = tomates</span>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">1) Qual pergunta significa "Quantas cebolas há?"</div>
+        <div class="opcoes">
+          <button class="opcao" data-correct="1">How many onions are there?</button>
+          <button class="opcao">Do you like onions?</button>
+          <button class="opcao">I like onions.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">2) Complete: "There ___ four tomatoes." (Há quatro tomates.)</div>
+        <div class="opcoes">
+          <button class="opcao" data-correct="1">are</button>
+          <button class="opcao">like</button>
+          <button class="opcao">many</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- BLOCO 2 -->
+  <div class="bloco b2" id="bloco2">
+    <div class="bloco-cabeca" onclick="toggle('bloco2')">
+      <span class="emoji">❓</span><span class="titulo">Bloco 2 — Do you like...?</span><span class="seta">▼</span>
+    </div>
+    <div class="bloco-corpo"><div class="bloco-conteudo">
+      <p class="texto">Para perguntar se alguém gosta de uma comida, usamos <b>"Do you like...?"</b> (Você gosta de...?). A resposta curta é <b>Yes, I do.</b> (Sim) ou <b>No, I don't.</b> (Não).</p>
+      <div class="balao"><button class="btn-som" onclick="speak('Do you like carrots? Yes, I do.')">🔊</button><div class="fala"><div class="en">Do you like carrots? Yes, I do.</div><div class="pt">Você gosta de cenouras? Sim, eu gosto.</div></div></div>
+      <div class="balao"><button class="btn-som" onclick="speak('Do you like onions? No, I don\'t.')">🔊</button><div class="fala"><div class="en">Do you like onions? No, I don't.</div><div class="pt">Você gosta de cebolas? Não, eu não gosto.</div></div></div>
+      <div class="caixa-palavras"><h4>📦 Palavras importantes</h4>
+        <span>Do you like...? = Você gosta de...?</span><span>Yes, I do = Sim, gosto</span><span>No, I don't = Não, não gosto</span>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">3) Como você responde SIM para "Do you like apples?"</div>
+        <div class="opcoes">
+          <button class="opcao" data-correct="1">Yes, I do.</button>
+          <button class="opcao">No, I don't.</button>
+          <button class="opcao">There are three.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">4) "No, I don't" quer dizer:</div>
+        <div class="opcoes">
+          <button class="opcao">Sim, eu gosto.</button>
+          <button class="opcao" data-correct="1">Não, eu não gosto.</button>
+          <button class="opcao">Quantos há?</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- BLOCO 3 -->
+  <div class="bloco b3" id="bloco3">
+    <div class="bloco-cabeca" onclick="toggle('bloco3')">
+      <span class="emoji">🍔</span><span class="titulo">Bloco 3 — Foods (comidas)</span><span class="seta">▼</span>
+    </div>
+    <div class="bloco-corpo"><div class="bloco-conteudo">
+      <p class="texto">A Unit 4 tem várias comidas gostosas! Veja como se fala cada uma em inglês. Algumas são saudáveis e outras não.</p>
+      <div class="balao"><button class="btn-som" onclick="speak('hamburgers, French fries, sandwiches')">🔊</button><div class="fala"><div class="en">hamburgers, French fries, sandwiches</div><div class="pt">hambúrgueres, batata frita, sanduíches</div></div></div>
+      <div class="balao"><button class="btn-som" onclick="speak('pancakes, cookies, popsicles')">🔊</button><div class="fala"><div class="en">pancakes, cookies, popsicles</div><div class="pt">panquecas, biscoitos, picolés</div></div></div>
+      <div class="caixa-palavras"><h4>📦 Palavras importantes</h4>
+        <span>hamburgers = hambúrgueres</span><span>French fries = batata frita</span><span>sandwiches = sanduíches</span><span>pancakes = panquecas</span><span>cookies = biscoitos</span><span>popsicles = picolés</span>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">5) "French fries" em português é:</div>
+        <div class="opcoes">
+          <button class="opcao">panquecas</button>
+          <button class="opcao" data-correct="1">batata frita</button>
+          <button class="opcao">biscoitos</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">6) Como se escreve "hambúrgueres" em inglês?</div>
+        <div class="opcoes">
+          <button class="opcao">cookies</button>
+          <button class="opcao">sandwiches</button>
+          <button class="opcao" data-correct="1">hamburgers</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- BLOCO 4 -->
+  <div class="bloco b4" id="bloco4">
+    <div class="bloco-cabeca" onclick="toggle('bloco4')">
+      <span class="emoji">💛</span><span class="titulo">Bloco 4 — I like / I don't like</span><span class="seta">▼</span>
+    </div>
+    <div class="bloco-corpo"><div class="bloco-conteudo">
+      <p class="texto">Para dizer o que você gosta, fale <b>"I like..."</b> (Eu gosto de...). Para o que NÃO gosta, fale <b>"I don't like..."</b> (Eu não gosto de...).</p>
+      <div class="balao"><button class="btn-som" onclick="speak('I like hamburgers. I don\'t like peppers.')">🔊</button><div class="fala"><div class="en">I like hamburgers. I don't like peppers.</div><div class="pt">Eu gosto de hambúrgueres. Eu não gosto de pimentões.</div></div></div>
+      <div class="balao"><button class="btn-som" onclick="speak('I like sandwiches and carrots. I don\'t like beans.')">🔊</button><div class="fala"><div class="en">I like sandwiches and carrots. I don't like beans.</div><div class="pt">Eu gosto de sanduíches e cenouras. Eu não gosto de feijões.</div></div></div>
+      <div class="caixa-palavras"><h4>📦 Palavras importantes</h4>
+        <span>I like = Eu gosto</span><span>I don't like = Eu não gosto</span><span>and = e</span><span>with = com</span>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">7) "I don't like beans" significa:</div>
+        <div class="opcoes">
+          <button class="opcao">Eu gosto de feijões.</button>
+          <button class="opcao" data-correct="1">Eu não gosto de feijões.</button>
+          <button class="opcao">Há feijões.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">8) Para dizer "Eu gosto de maçãs", escrevo:</div>
+        <div class="opcoes">
+          <button class="opcao" data-correct="1">I like apples.</button>
+          <button class="opcao">I don't like apples.</button>
+          <button class="opcao">How many apples?</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">9) Na música: "I like hamburgers ___ onions." (com cebolas)</div>
+        <div class="opcoes">
+          <button class="opcao">and</button>
+          <button class="opcao" data-correct="1">with</button>
+          <button class="opcao">like</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- BLOCO 5 -->
+  <div class="bloco b5" id="bloco5">
+    <div class="bloco-cabeca" onclick="toggle('bloco5')">
+      <span class="emoji">🐄</span><span class="titulo">Bloco 5 — Livestock Farming</span><span class="seta">▼</span>
+    </div>
+    <div class="bloco-corpo"><div class="bloco-conteudo">
+      <p class="texto"><b>Livestock farming</b> é criar animais para ter produtos. Os animais nos dão <b>meat</b> (carne), <b>eggs</b> (ovos), <b>milk</b> (leite) e <b>wool</b> (lã).</p>
+      <div class="balao"><button class="btn-som" onclick="speak('Animals are raised to produce meat, eggs, milk and wool.')">🔊</button><div class="fala"><div class="en">Animals are raised to produce meat, eggs, milk and wool.</div><div class="pt">Os animais são criados para produzir carne, ovos, leite e lã.</div></div></div>
+      <div class="balao"><button class="btn-som" onclick="speak('The cow gives milk. The chicken gives eggs. The sheep gives wool.')">🔊</button><div class="fala"><div class="en">The cow gives milk. The chicken gives eggs. The sheep gives wool.</div><div class="pt">A vaca dá leite. A galinha dá ovos. A ovelha dá lã.</div></div></div>
+      <div class="caixa-palavras"><h4>📦 Palavras importantes</h4>
+        <span>cow = vaca</span><span>chicken = galinha</span><span>sheep = ovelha</span><span>meat = carne</span><span>eggs = ovos</span><span>milk = leite</span><span>wool = lã</span><span>Crop = plantação</span><span>Livestock = criação de animais</span>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">10) Qual animal nos dá a "wool" (lã)?</div>
+        <div class="opcoes">
+          <button class="opcao">cow (vaca)</button>
+          <button class="opcao" data-correct="1">sheep (ovelha)</button>
+          <button class="opcao">chicken (galinha)</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">11) "The cow gives ___." (A vaca dá leite)</div>
+        <div class="opcoes">
+          <button class="opcao">eggs</button>
+          <button class="opcao">wool</button>
+          <button class="opcao" data-correct="1">milk</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      <div class="pergunta" data-q>
+        <div class="q">12) Uma foto de cenouras plantadas na terra é:</div>
+        <div class="opcoes">
+          <button class="opcao" data-correct="1">Crop (C) — plantação</button>
+          <button class="opcao">Livestock (L) — criação de animais</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="fim" id="fim">
+    <h2>🎉 Você terminou a Leitura Guiada!</h2>
+    <p style="color:#555; font-size:1.15em;" id="msg-fim"></p>
+    <p style="margin-top:14px;">Agora teste o que aprendeu:</p>
+    <a href="quiz_ingles_3ano.html" class="b1">🎯 Quiz Rápido</a>
+    <a href="simulado_ingles_3ano.html" class="b2">📝 Simulado</a>
+  </div>
+</div>
+
+<script>
+function speak(text){
+  if(!('speechSynthesis' in window)){ alert('Seu navegador não tem áudio. Tente abrir no Chrome ou Safari.'); return; }
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=1; u.pitch=1;
+  speechSynthesis.speak(u);
+}
+function toggle(id){ document.getElementById(id).classList.toggle('aberto'); }
+// abre o primeiro
+document.getElementById('bloco1').classList.add('aberto');
+
+var total = document.querySelectorAll('[data-q]').length;
+var acertos = 0, respondidas = 0;
+
+document.querySelectorAll('[data-q]').forEach(function(p){
+  var fb = p.querySelector('.feedback');
+  p.querySelectorAll('.opcao').forEach(function(op){
+    op.addEventListener('click', function(){
+      if(p.dataset.done) return;
+      p.dataset.done='1';
+      respondidas++;
+      var certo = op.dataset.correct==='1';
+      if(certo){ op.classList.add('certo'); acertos++; fb.className='feedback ok'; fb.textContent='✅ Muito bem! Isso mesmo!'; }
+      else {
+        op.classList.add('errado'); fb.className='feedback no'; fb.textContent='❌ Quase! A resposta certa está em verde.';
+        p.querySelectorAll('.opcao').forEach(function(o){ if(o.dataset.correct==='1') o.classList.add('certo'); });
+      }
+      p.querySelectorAll('.opcao').forEach(function(o){ o.disabled=true; });
+      atualiza();
+    });
+  });
+});
+
+function atualiza(){
+  var pct = Math.round((respondidas/total)*100);
+  document.getElementById('barra').style.width = pct+'%';
+  document.getElementById('placar').textContent = respondidas+' / '+total;
+  var est=''; var n = Math.round((acertos/total)*5);
+  for(var i=0;i<5;i++){ est += i<n ? '⭐' : '☆'; }
+  document.getElementById('estrelas').innerHTML = est + ' &nbsp; ('+acertos+' acertos)';
+  if(respondidas===total){
+    var fim = document.getElementById('fim'); fim.classList.add('show');
+    var msg = acertos>=10 ? 'Incrível! '+acertos+' de '+total+' acertos! Você está pronto(a)! 🌟' :
+              acertos>=6 ? 'Muito bom! '+acertos+' de '+total+'. Revise o resumo e jogue de novo! 💪' :
+              'Você fez '+acertos+' de '+total+'. Vamos revisar o resumo e tentar outra vez! 📚';
+    document.getElementById('msg-fim').textContent = msg;
+    fim.scrollIntoView({behavior:'smooth'});
+  }
+}
+atualiza();
+</script>
+</body>
+</html>

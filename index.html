@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌾 Happy Farm - Inglês 3º ano</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
+body { background: linear-gradient(135deg, #8ecae6 0%, #a7d96a 50%, #ffd166 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+.hero { background: white; border-radius: 25px; padding: 40px 30px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.2); margin-bottom: 30px; border: 6px solid #5fa844; position: relative; overflow: hidden; }
+.hero::before { content: '🌾'; position: absolute; top: -20px; left: -10px; font-size: 7em; opacity: 0.08; transform: rotate(-15deg); }
+.hero::after { content: '🐄'; position: absolute; bottom: -20px; right: -10px; font-size: 7em; opacity: 0.08; transform: rotate(15deg); }
+.icone-grande { font-size: 5em; display: inline-block; animation: pula 3s infinite; position: relative; z-index: 1; }
+@keyframes pula { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.hero h1 { color: #3d7a2a; font-size: 2.5em; margin-bottom: 8px; position: relative; z-index: 1; }
+.hero h1 small { display:block; font-size:0.45em; color:#888; font-weight:normal; }
+.hero .subtitulo { color: #555; font-size: 1.2em; line-height: 1.5; position: relative; z-index: 1; }
+.data-prova { background: linear-gradient(135deg, #ef476f, #c9184a); color: white; padding: 12px 20px; border-radius: 25px; display: inline-block; margin-top: 15px; font-weight: bold; font-size: 1.05em; box-shadow: 0 5px 15px rgba(0,0,0,0.2); position: relative; z-index: 1; }
+.data-prova::before { content: "📅 "; }
+
+.alerta-prova { background: white; border-radius: 20px; padding: 25px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border-left: 8px solid #5fa844; }
+.alerta-prova h2 { color: #3d7a2a; margin-bottom: 15px; font-size: 1.5em; }
+.alerta-prova h2::before { content: "🎯 "; }
+.lista-conteudos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 15px; }
+.item-conteudo { background: linear-gradient(135deg, #eefae0, #d8f0c0); padding: 12px 15px; border-radius: 12px; border-left: 4px solid #5fa844; color: #333; font-size: 0.98em; line-height: 1.4; }
+.item-conteudo strong { color: #3d7a2a; }
+
+.trilha { background: white; border-radius: 20px; padding: 25px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.trilha h2 { color: #3d7a2a; margin-bottom: 20px; font-size: 1.5em; text-align: center; }
+.trilha h2::before { content: "🗺️ "; }
+.passos-trilha { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.passo { background: linear-gradient(135deg, #ffd166, #f4a261); color: white; padding: 18px; border-radius: 15px; text-align: center; box-shadow: 0 5px 12px rgba(0,0,0,0.15); }
+.passo .numero-passo { background: white; color: #f4a261; width: 35px; height: 35px; border-radius: 50%; line-height: 35px; margin: 0 auto 8px; font-weight: bold; font-size: 1.2em; }
+.passo .nome-passo { font-weight: bold; font-size: 0.95em; }
+
+.materiais-titulo { text-align: center; color: white; font-size: 2em; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+.materiais-titulo::before { content: "📚 "; }
+
+.grid-materiais { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; }
+.card-material { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit; display: block; position: relative; overflow: hidden; }
+.card-material:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.25); }
+.card-material .ribbon { position: absolute; top: 12px; right: -32px; background: #ef476f; color: white; padding: 5px 38px; transform: rotate(45deg); font-size: 0.75em; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+.card-material .emoji-mat { font-size: 4em; margin-bottom: 10px; text-align: center; }
+.card-material .titulo-mat { font-size: 1.3em; font-weight: bold; color: #3d7a2a; margin-bottom: 10px; text-align: center; }
+.card-material .desc-mat { color: #666; font-size: 0.95em; line-height: 1.5; text-align: center; }
+.card-material .botao-acessar { display: block; margin-top: 15px; padding: 12px; text-align: center; border-radius: 25px; font-weight: bold; color: white; background: linear-gradient(135deg, #5fa844, #3d7a2a); transition: transform 0.2s; }
+.card-material:hover .botao-acessar { transform: scale(1.02); }
+
+.card-material.amarelo { border-top: 6px solid #ffd166; }
+.card-material.amarelo .botao-acessar { background: linear-gradient(135deg, #f4a261, #e76f51); }
+.card-material.azul { border-top: 6px solid #118ab2; }
+.card-material.azul .botao-acessar { background: linear-gradient(135deg, #118ab2, #073b4c); }
+.card-material.verde { border-top: 6px solid #06d6a0; }
+.card-material.verde .botao-acessar { background: linear-gradient(135deg, #06d6a0, #2a9d8f); }
+.card-material.rosa { border-top: 6px solid #ef476f; }
+.card-material.rosa .botao-acessar { background: linear-gradient(135deg, #ef476f, #c9184a); }
+.card-material.laranja { border-top: 6px solid #f4a261; }
+.card-material.laranja .botao-acessar { background: linear-gradient(135deg, #f4a261, #e76f51); }
+
+.audio-nota { background: #fff8e1; border:2px dashed #f4a261; border-radius:15px; padding:18px; margin-bottom:30px; color:#7a5a1a; text-align:center; line-height:1.5; }
+.audio-nota b{ color:#e76f51; }
+
+.equipe-box { background: white; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.equipe-box h3 { color: #3d7a2a; margin-bottom: 15px; font-size: 1.4em; }
+.equipe { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 15px; }
+.membro { text-align: center; }
+.membro-emoji { font-size: 4em; }
+.membro-nome { font-weight: bold; color: #3d7a2a; margin-top: 5px; font-size: 1.05em; }
+.membro-papel { color: #888; font-size: 0.9em; margin-top: 3px; }
+
+.rodape { text-align: center; color: white; padding: 20px; margin-top: 20px; font-size: 0.95em; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+
+@media (max-width: 600px) {
+.hero h1 { font-size: 1.8em; }
+.materiais-titulo { font-size: 1.5em; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="icone-grande">🌾</div>
+    <h1>Happy Farm<small>A Fazenda Feliz do Inglês</small></h1>
+    <div class="subtitulo">Material completo para você arrasar na prova de Inglês!<br>3º ano • Unit 4 — You Are What You Eat (Você é o que você come)</div>
+    <div class="data-prova">Prova: terça-feira, 30/06</div>
+  </div>
+
+  <div class="alerta-prova">
+    <h2>O que vai cair na prova</h2>
+    <p style="color: #555; line-height: 1.6;">A Teacher Olívia indicou estes assuntos (Student's Book p. 43, 44, 45, 48, 49 e 52 e CLIL Book p. 26):</p>
+    <div class="lista-conteudos">
+      <div class="item-conteudo"><strong>1)</strong> Fruits and Foods 🍎🍔 (frutas e comidas)</div>
+      <div class="item-conteudo"><strong>2)</strong> "How many...?" / "There are..." (Quantos? / Há...)</div>
+      <div class="item-conteudo"><strong>3)</strong> "Do you like...?" (Você gosta de...?)</div>
+      <div class="item-conteudo"><strong>4)</strong> "I like..." / "I don't like..." (Eu gosto / Eu não gosto)</div>
+      <div class="item-conteudo"><strong>5)</strong> Livestock Farming 🐄🐑 (criação de animais)</div>
+      <div class="item-conteudo"><strong>6)</strong> Crop (C) ou Livestock (L) — plantação ou criação</div>
+    </div>
+  </div>
+
+  <div class="audio-nota">
+    🔊 <b>Tem áudio!</b> Nos materiais aparece um botão de som. Toque nele para ouvir a palavra em inglês americano, devagarinho. Funciona melhor no <b>Chrome</b> ou <b>Safari</b> (no celular ou no computador).
+  </div>
+
+  <div class="trilha">
+    <h2>Trilha de Estudo Sugerida</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 15px;">Siga esta ordem para aprender melhor:</p>
+    <div class="passos-trilha">
+      <div class="passo"><div class="numero-passo">1</div><div class="nome-passo">📚 Resumo<br>(com áudio)</div></div>
+      <div class="passo"><div class="numero-passo">2</div><div class="nome-passo">📖 Leitura Guiada<br>(diálogos)</div></div>
+      <div class="passo"><div class="numero-passo">3</div><div class="nome-passo">🎯 Quiz Rápido<br>(10 perguntas)</div></div>
+      <div class="passo"><div class="numero-passo">4</div><div class="nome-passo">📝 Simulado<br>(teste final)</div></div>
+    </div>
+  </div>
+
+  <h2 class="materiais-titulo">Acesse os Materiais</h2>
+  <div class="grid-materiais">
+
+    <a href="resumo_ingles_3ano.html" class="card-material amarelo">
+      <div class="emoji-mat">📚</div>
+      <div class="titulo-mat">1. Resumo com Áudio</div>
+      <div class="desc-mat">Todas as palavras da Unit 4 com botão 🔊 para ouvir a pronúncia em inglês. Inclui as frases-chave da prova.</div>
+      <div class="botao-acessar">Acessar →</div>
+    </a>
+
+    <a href="leitura_guiada_ingles_3ano.html" class="card-material azul">
+      <div class="emoji-mat">📖</div>
+      <div class="titulo-mat">2. Leitura Guiada</div>
+      <div class="desc-mat">Os diálogos da apostila bloco por bloco, com áudio em cada fala e exercícios para completar. Barra de progresso e estrelas.</div>
+      <div class="botao-acessar">Acessar →</div>
+    </a>
+
+    <a href="quiz_ingles_3ano.html" class="card-material verde">
+      <div class="emoji-mat">🎯</div>
+      <div class="titulo-mat">3. Quiz Rápido</div>
+      <div class="desc-mat">10 perguntas curtinhas com feedback na hora, placar de acertos e mensagem final. Áudio ao ver a resposta.</div>
+      <div class="botao-acessar">Jogar →</div>
+    </a>
+
+    <a href="simulado_ingles_3ano.html" class="card-material rosa">
+      <div class="ribbon">PROVA!</div>
+      <div class="emoji-mat">📝</div>
+      <div class="titulo-mat">4. Simulado Completo</div>
+      <div class="desc-mat">25 questões inéditas no estilo da prova de verdade. Barra de progresso, placar e tela de resultado final.</div>
+      <div class="botao-acessar">Fazer →</div>
+    </a>
+
+    <a href="gabarito_ingles_3ano.html" class="card-material laranja">
+      <div class="emoji-mat">✅</div>
+      <div class="titulo-mat">5. Gabarito Comentado</div>
+      <div class="desc-mat">As respostas do simulado com explicação de cada uma: por que está certo, por que está errado e uma dica extra.</div>
+      <div class="botao-acessar">Ver →</div>
+    </a>
+
+  </div>
+
+  <div class="equipe-box">
+    <h3>👋 Conheça a turma da Happy Farm!</h3>
+    <p style="color: #666;">Eles vão te ajudar a aprender inglês na fazenda:</p>
+    <div class="equipe">
+      <div class="membro"><div class="membro-emoji">🐄</div><div class="membro-nome">Lily, the Cow</div><div class="membro-papel">Dá o milk (leite)</div></div>
+      <div class="membro"><div class="membro-emoji">🐔</div><div class="membro-nome">Coco, the Chicken</div><div class="membro-papel">Bota os eggs (ovos)</div></div>
+      <div class="membro"><div class="membro-emoji">🐑</div><div class="membro-nome">Wooly, the Sheep</div><div class="membro-papel">Dá a wool (lã)</div></div>
+    </div>
+  </div>
+
+  <div class="rodape">
+    💪 Bons estudos! Good luck on your test! 🌟
+  </div>
+</div>
+</body>
+</html>

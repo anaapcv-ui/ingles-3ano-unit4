@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Resumo com Áudio - Inglês 3º ano</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
+body { background: linear-gradient(135deg, #8ecae6 0%, #a7d96a 50%, #ffd166 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 1000px; margin: 0 auto; }
+.voltar { display:inline-block; background:white; color:#3d7a2a; padding:8px 18px; border-radius:20px; text-decoration:none; font-weight:bold; margin-bottom:15px; box-shadow:0 4px 10px rgba(0,0,0,0.15); }
+
+.topo { background: white; border-radius: 25px; padding: 30px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.2); margin-bottom: 25px; border: 6px solid #f4a261; }
+.topo h1 { color: #3d7a2a; font-size: 2em; margin-bottom: 8px; }
+.topo p { color: #666; font-size: 1.1em; }
+.dica-audio { background:#fff8e1; border:2px dashed #f4a261; border-radius:15px; padding:14px; margin-top:15px; color:#7a5a1a; font-size:0.95em; line-height:1.4; }
+
+.secao { background: white; border-radius: 20px; padding: 25px; margin-bottom: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.secao h2 { font-size: 1.5em; margin-bottom: 15px; padding-bottom:10px; border-bottom: 3px dashed #ddd; }
+.s-frutas h2 { color:#e63946; } .s-comidas h2 { color:#e76f51; } .s-fazenda h2 { color:#3d7a2a; }
+.s-frases h2 { color:#118ab2; } .s-musica h2 { color:#9b5de5; } .s-saudavel h2 { color:#06a77d; }
+
+.grid-vocab { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.card-vocab { background: linear-gradient(135deg, #f8fff0, #eaf7da); border-radius: 16px; padding: 16px 10px; text-align: center; border: 3px solid #d8f0c0; box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: transform 0.2s; }
+.card-vocab:hover { transform: translateY(-4px); }
+.card-vocab .emoji { font-size: 2.8em; display:block; }
+.card-vocab .en { font-size: 1.25em; font-weight: bold; color: #2a6f1f; margin-top: 6px; }
+.card-vocab .pt { font-size: 0.95em; color: #777; margin-top: 2px; }
+.btn-audio { margin-top: 10px; background: linear-gradient(135deg, #118ab2, #0a6e90); color: white; border: none; padding: 7px 14px; border-radius: 20px; font-size: 1em; cursor: pointer; font-family: inherit; box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
+.btn-audio:hover { transform: scale(1.06); }
+.btn-audio:active { transform: scale(0.95); }
+
+.tabela-frases { width:100%; border-collapse: collapse; margin-top:10px; }
+.tabela-frases td { padding: 12px; border-bottom: 2px solid #eef; vertical-align: middle; }
+.tabela-frases tr:nth-child(even){ background:#f6fbff; }
+.frase-en { font-weight:bold; color:#0a6e90; font-size:1.05em; }
+.frase-pt { color:#777; font-size:0.95em; }
+.btn-audio-mini { background:#118ab2; color:white; border:none; width:38px; height:38px; border-radius:50%; font-size:1.1em; cursor:pointer; }
+.btn-audio-mini:hover{ transform:scale(1.1); }
+
+.musica-box { background: linear-gradient(135deg, #f3e8ff, #e7d3ff); border-radius:16px; padding:20px; line-height:1.9; color:#5a2d82; font-size:1.1em; position:relative; }
+.musica-box .verso { display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap; }
+.btn-musica { background:#9b5de5; color:white; border:none; padding:10px 20px; border-radius:22px; font-size:1em; cursor:pointer; font-family:inherit; margin-top:12px; box-shadow:0 4px 10px rgba(0,0,0,0.15); }
+
+.duas-col { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+.col-saudavel { background:#e9fbef; border-radius:16px; padding:18px; border:3px solid #b6ecc6; }
+.col-naosaudavel { background:#fdecef; border-radius:16px; padding:18px; border:3px solid #f8c2cd; }
+.col-saudavel h3{ color:#06a77d; margin-bottom:10px; } .col-naosaudavel h3{ color:#e63946; margin-bottom:10px; }
+.col-saudavel ul, .col-naosaudavel ul { list-style:none; }
+.col-saudavel li, .col-naosaudavel li { padding:5px 0; font-size:1.05em; }
+
+.cta { background:white; border-radius:20px; padding:25px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.15); }
+.cta a { display:inline-block; margin:8px; padding:14px 26px; border-radius:25px; color:white; text-decoration:none; font-weight:bold; font-size:1.05em; }
+.cta .b1{ background:linear-gradient(135deg,#118ab2,#073b4c);} .cta .b2{ background:linear-gradient(135deg,#06d6a0,#2a9d8f);}
+
+@media (max-width:600px){ .duas-col{ grid-template-columns:1fr; } .topo h1{ font-size:1.5em; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="voltar">← Voltar ao início</a>
+
+  <div class="topo">
+    <h1>📚 Resumo com Áudio</h1>
+    <p>Unit 4 — You Are What You Eat 🍎🐄</p>
+    <div class="dica-audio">🔊 Toque no botão azul de som para ouvir cada palavra em <b>inglês</b>. Ouça, repita em voz alta e tente decorar!</div>
+  </div>
+
+  <!-- FRUTAS E VEGETAIS -->
+  <div class="secao s-frutas">
+    <h2>🍎 Fruits and Vegetables (Frutas e Legumes)</h2>
+    <div class="grid-vocab" id="grid-frutas"></div>
+  </div>
+
+  <!-- COMIDAS -->
+  <div class="secao s-comidas">
+    <h2>🍔 Foods (Comidas)</h2>
+    <div class="grid-vocab" id="grid-comidas"></div>
+  </div>
+
+  <!-- FAZENDA -->
+  <div class="secao s-fazenda">
+    <h2>🐄 Livestock Farming (Criação de Animais)</h2>
+    <p style="color:#555; line-height:1.6; margin-bottom:15px; background:#eefae0; padding:14px; border-radius:12px;">
+      <b>Livestock farming</b> é a atividade de criar animais para ter produtos que as pessoas usam.
+      Os animais nos dão <b>meat</b> (carne), <b>eggs</b> (ovos), <b>milk</b> (leite) e <b>wool</b> (lã).
+    </p>
+    <h3 style="color:#3d7a2a; margin-bottom:10px;">Os produtos 🥛🥚</h3>
+    <div class="grid-vocab" id="grid-produtos"></div>
+    <h3 style="color:#3d7a2a; margin:18px 0 10px;">Os animais da fazenda 🐔</h3>
+    <div class="grid-vocab" id="grid-animais"></div>
+    <div style="margin-top:18px; background:#fff8e1; border-radius:12px; padding:14px; color:#7a5a1a; line-height:1.6;">
+      🌱 <b>Crop (C)</b> = plantação (frutas, legumes que crescem na terra).<br>
+      🐄 <b>Livestock (L)</b> = criação de animais (vaca, galinha, ovelha).<br>
+      Na prova você vê uma foto e escreve <b>C</b> (plantação) ou <b>L</b> (animais)!
+    </div>
+  </div>
+
+  <!-- FRASES-CHAVE -->
+  <div class="secao s-frases">
+    <h2>💬 Frases-chave da prova</h2>
+    <table class="tabela-frases" id="tab-frases"></table>
+  </div>
+
+  <!-- SAUDAVEL -->
+  <div class="secao s-saudavel">
+    <h2>🥗 Healthy or not? (Saudável ou não?)</h2>
+    <p style="color:#555; margin-bottom:14px;">Na prova pode pedir para marcar as opções saudáveis (healthy options).</p>
+    <div class="duas-col">
+      <div class="col-saudavel">
+        <h3>✅ Healthy (Saudável)</h3>
+        <ul>
+          <li>🍎 apples (maçãs)</li>
+          <li>🍅 tomatoes (tomates)</li>
+          <li>🥕 carrots (cenouras)</li>
+          <li>🫑 peppers (pimentões)</li>
+          <li>🫘 beans (feijões)</li>
+        </ul>
+      </div>
+      <div class="col-naosaudavel">
+        <h3>🚫 Not healthy (Não saudável)</h3>
+        <ul>
+          <li>🍔 hamburgers (hambúrgueres)</li>
+          <li>🍟 French fries (batata frita)</li>
+          <li>🍦 popsicles (picolés)</li>
+          <li>🍪 cookies (biscoitos)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSICA -->
+  <div class="secao s-musica">
+    <h2>🎵 Sing! I Like Food! (a musiquinha da Unit 4)</h2>
+    <div class="musica-box">
+      <div class="verso">🍔 Do you like hamburgers? Yes, I do. I like hamburgers with onions.</div>
+      <div class="verso">🍌 Do you like bananas? Yes, I do. I like bananas with hot pancakes.</div>
+      <div class="verso">🕷️ Do you like everything? No, I don't. I don't like spiders and snakes!</div>
+      <button class="btn-musica" onclick="cantar()">🔊 Ouvir a música toda</button>
+    </div>
+  </div>
+
+  <div class="cta">
+    <p style="color:#555; margin-bottom:10px; font-size:1.1em;">Decorou as palavras? Agora pratique! 👇</p>
+    <a href="leitura_guiada_ingles_3ano.html" class="b1">📖 Leitura Guiada</a>
+    <a href="quiz_ingles_3ano.html" class="b2">🎯 Quiz Rápido</a>
+  </div>
+</div>
+
+<script>
+function speak(text){
+  if(!('speechSynthesis' in window)){ alert('Seu navegador não tem áudio. Tente abrir no Chrome ou Safari.'); return; }
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=1; u.pitch=1;
+  speechSynthesis.speak(u);
+}
+
+var frutas = [
+  ['🍎','apples','maçãs'], ['🍌','bananas','bananas'], ['🍅','tomatoes','tomates'],
+  ['🫑','peppers','pimentões'], ['🥔','potatoes','batatas'], ['🥕','carrots','cenouras'],
+  ['🧅','onions','cebolas'], ['🫘','beans','feijões']
+];
+var comidas = [
+  ['🍔','hamburgers','hambúrgueres'], ['🍟','French fries','batata frita'], ['🥪','sandwiches','sanduíches'],
+  ['🥞','pancakes','panquecas'], ['🍪','cookies','biscoitos'], ['🍦','popsicles','picolés']
+];
+var produtos = [
+  ['🥩','meat','carne'], ['🥚','eggs','ovos'], ['🥛','milk','leite'], ['🧶','wool','lã']
+];
+var animais = [
+  ['🐔','chicken','galinha'], ['🐄','cow','vaca'], ['🐑','sheep','ovelha']
+];
+
+function montaCards(lista, id){
+  var html='';
+  lista.forEach(function(it){
+    html += '<div class="card-vocab">'+
+      '<span class="emoji">'+it[0]+'</span>'+
+      '<div class="en">'+it[1]+'</div>'+
+      '<div class="pt">'+it[2]+'</div>'+
+      '<button class="btn-audio" onclick="speak(\''+it[1]+'\')">🔊 Ouvir</button>'+
+      '</div>';
+  });
+  document.getElementById(id).innerHTML = html;
+}
+montaCards(frutas,'grid-frutas');
+montaCards(comidas,'grid-comidas');
+montaCards(produtos,'grid-produtos');
+montaCards(animais,'grid-animais');
+
+var frases = [
+  ['How many apples are there?','Quantas maçãs há?'],
+  ['There are three apples.','Há três maçãs.'],
+  ['Do you like carrots?','Você gosta de cenouras?'],
+  ['Yes, I do.','Sim, eu gosto.'],
+  ['No, I don\'t.','Não, eu não gosto.'],
+  ['I like hamburgers.','Eu gosto de hambúrgueres.'],
+  ['I don\'t like onions.','Eu não gosto de cebolas.'],
+  ['I like hamburgers with onions.','Eu gosto de hambúrguer com cebola.']
+];
+var th='';
+frases.forEach(function(f){
+  th += '<tr><td><button class="btn-audio-mini" onclick="speak(\''+f[0].replace(/'/g,"\\'")+'\')">🔊</button></td>'+
+        '<td><div class="frase-en">'+f[0]+'</div><div class="frase-pt">'+f[1]+'</div></td></tr>';
+});
+document.getElementById('tab-frases').innerHTML = th;
+
+function cantar(){
+  speak("Do you like hamburgers? Yes, I do. I like hamburgers with onions. Do you like bananas? Yes, I do. I like bananas with hot pancakes. Do you like everything? No, I don't. I don't like spiders and snakes!");
+}
+</script>
+</body>
+</html>

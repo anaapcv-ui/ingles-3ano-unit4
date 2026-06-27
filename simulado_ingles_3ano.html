@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Simulado - Inglês 3º ano</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Comic Sans MS','Trebuchet MS',sans-serif; }
+body { background:linear-gradient(135deg,#8ecae6 0%,#a7d96a 50%,#ffd166 100%); min-height:100vh; padding:20px; }
+.container { max-width:720px; margin:0 auto; }
+.voltar { display:inline-block; background:white; color:#3d7a2a; padding:8px 18px; border-radius:20px; text-decoration:none; font-weight:bold; margin-bottom:15px; box-shadow:0 4px 10px rgba(0,0,0,0.15); }
+.topo { background:white; border-radius:25px; padding:26px; text-align:center; box-shadow:0 15px 40px rgba(0,0,0,0.2); margin-bottom:18px; border:6px solid #ef476f; }
+.topo h1 { color:#c9184a; font-size:1.9em; margin-bottom:6px; } .topo p{ color:#666; }
+.barra-fora { background:white; border-radius:18px; padding:14px; margin-bottom:16px; box-shadow:0 8px 18px rgba(0,0,0,0.12); position:sticky; top:8px; z-index:50; }
+.barra-info { display:flex; justify-content:space-between; margin-bottom:7px; color:#555; font-weight:bold; font-size:0.95em; }
+.barra-trilho { background:#eee; border-radius:20px; height:20px; overflow:hidden; }
+.barra-cheia { background:linear-gradient(90deg,#ef476f,#ffd166); height:100%; width:0%; transition:width 0.4s; border-radius:20px; }
+.card-q { background:white; border-radius:20px; padding:24px; box-shadow:0 10px 25px rgba(0,0,0,0.15); }
+.num-q { background:linear-gradient(135deg,#ef476f,#c9184a); color:white; display:inline-block; padding:5px 16px; border-radius:20px; font-weight:bold; margin-bottom:14px; }
+.enunciado { font-size:1.25em; color:#333; margin-bottom:18px; line-height:1.5; }
+.opcoes { display:flex; flex-direction:column; gap:11px; }
+.opcao { background:#fff6f8; border:2px solid #f6cdd8; border-radius:14px; padding:14px 16px; cursor:pointer; font-size:1.08em; transition:all 0.2s; text-align:left; }
+.opcao:hover{ background:#ffe6ed; transform:translateX(4px); }
+.opcao.marcada{ background:#ffd0dd; border-color:#ef476f; font-weight:bold; }
+.btn-prox { background:linear-gradient(135deg,#ef476f,#c9184a); color:white; border:none; padding:14px 30px; border-radius:25px; font-size:1.1em; font-weight:bold; cursor:pointer; margin-top:18px; width:100%; font-family:inherit; opacity:0.5; pointer-events:none; }
+.btn-prox.on{ opacity:1; pointer-events:auto; }
+.fim { background:white; border-radius:25px; padding:36px 26px; text-align:center; box-shadow:0 15px 40px rgba(0,0,0,0.2); display:none; }
+.fim.show{ display:block; }
+.fim .big{ font-size:4em; } .fim h2{ color:#c9184a; font-size:1.9em; margin:10px 0; }
+.fim .nota{ font-size:1.4em; color:#555; margin:14px 0; } .fim .estrelas{ font-size:2em; }
+.revisao { text-align:left; margin-top:20px; }
+.rev-item { border-radius:12px; padding:12px 14px; margin:8px 0; }
+.rev-item.ok{ background:#d4f5dd; } .rev-item.no{ background:#ffe0e0; }
+.rev-item .qq{ font-weight:bold; color:#333; margin-bottom:5px; }
+.rev-item .resp{ font-size:0.95em; color:#555; }
+.btn-ouvir { background:#118ab2; color:white; border:none; padding:6px 13px; border-radius:16px; font-size:0.85em; cursor:pointer; margin-top:6px; font-family:inherit; }
+.fim a,.fim button { display:inline-block; margin:8px; padding:14px 24px; border-radius:25px; color:white; text-decoration:none; font-weight:bold; border:none; cursor:pointer; font-size:1em; font-family:inherit; }
+.fim .b1{ background:linear-gradient(135deg,#f4a261,#e76f51);} .fim .b2{ background:linear-gradient(135deg,#06d6a0,#2a9d8f);}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="voltar">← Voltar ao início</a>
+  <div class="topo"><h1>📝 Simulado de Inglês</h1><p>25 perguntas no estilo da prova. Responda todas e veja seu resultado no final!</p></div>
+  <div class="barra-fora">
+    <div class="barra-info"><span>Pergunta <span id="atual">1</span> de 25</span><span id="cont">0 respondidas</span></div>
+    <div class="barra-trilho"><div class="barra-cheia" id="barra"></div></div>
+  </div>
+  <div id="area"></div>
+  <div class="fim" id="fim">
+    <div class="big" id="emoji-fim">🎉</div>
+    <h2 id="titulo-fim"></h2>
+    <div class="estrelas" id="estrelas-fim"></div>
+    <div class="nota" id="nota-fim"></div>
+    <p style="color:#555;">Veja abaixo quais você acertou. 🔊 Toque para ouvir em inglês.</p>
+    <div class="revisao" id="revisao"></div>
+    <div style="margin-top:18px;">
+      <a href="gabarito_ingles_3ano.html" class="b1">✅ Ver Gabarito Comentado</a>
+      <button class="b2" onclick="reiniciar()">🔁 Fazer de novo</button>
+    </div>
+  </div>
+</div>
+<script>
+function speak(t){ if(!('speechSynthesis' in window))return; speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=1; speechSynthesis.speak(u); }
+var perguntas = [{"q": "Como se diz \"batata\" em inglês?", "op": ["potato", "tomato", "onion"], "c": 0, "audio": "potato"}, {"q": "Como se diz \"cebola\" em inglês?", "op": ["carrot", "onion", "pepper"], "c": 1, "audio": "onion"}, {"q": "\"Do you like carrots?\" — qual é uma resposta de NÃO?", "op": ["Yes, I do.", "No, I don't.", "There are two."], "c": 1, "audio": "No, I don't."}, {"q": "Complete: \"There are five ___.\" (cinco maçãs)", "op": ["apples", "apple", "milk"], "c": 0, "audio": "There are five apples."}, {"q": "Qual animal nos dá a \"wool\" (lã)?", "op": ["cow", "chicken", "sheep"], "c": 2, "audio": "sheep"}, {"q": "\"milk\" em português é:", "op": ["carne", "leite", "ovo"], "c": 1, "audio": "milk"}, {"q": "Qual opção é SAUDÁVEL (healthy)?", "op": ["French fries", "carrots", "cookies"], "c": 1, "audio": "carrots"}, {"q": "\"I like bananas\" significa:", "op": ["Eu não gosto de bananas.", "Eu gosto de bananas.", "Quantas bananas?"], "c": 1, "audio": "I like bananas."}, {"q": "Como se pergunta \"Quantos pimentões há?\"", "op": ["How many peppers are there?", "Do you like peppers?", "I like peppers."], "c": 0, "audio": "How many peppers are there?"}, {"q": "De qual animal vêm os \"eggs\" (ovos)?", "op": ["cow", "sheep", "chicken"], "c": 2, "audio": "chicken"}, {"q": "\"tomato\" em português é:", "op": ["tomate", "batata", "feijão"], "c": 0, "audio": "tomato"}, {"q": "Uma plantação de batatas na terra é:", "op": ["Crop (C) — plantação", "Livestock (L) — criação de animais"], "c": 0, "audio": "Crop"}, {"q": "Na música, \"I don't like spiders and snakes\" significa:", "op": ["Eu gosto de aranhas e cobras.", "Eu não gosto de aranhas e cobras.", "Há aranhas e cobras."], "c": 1, "audio": "I don't like spiders and snakes."}, {"q": "\"beans\" em português é:", "op": ["feijões", "cenouras", "cebolas"], "c": 0, "audio": "beans"}, {"q": "Complete: \"Do you ___ tomatoes?\"", "op": ["like", "are", "many"], "c": 0, "audio": "Do you like tomatoes?"}, {"q": "Como se diz \"panquecas\" em inglês?", "op": ["cookies", "pancakes", "sandwiches"], "c": 1, "audio": "pancakes"}, {"q": "A vaca (cow) nos dá:", "op": ["wool", "eggs", "milk"], "c": 2, "audio": "milk"}, {"q": "Qual opção NÃO é saudável?", "op": ["apples", "hamburgers", "tomatoes"], "c": 1, "audio": "hamburgers"}, {"q": "\"There are four onions.\" Quantas cebolas há?", "op": ["duas", "quatro", "cinco"], "c": 1, "audio": "There are four onions."}, {"q": "Em \"I like hamburgers with onions\", a palavra \"with\" significa:", "op": ["e", "com", "não"], "c": 1, "audio": "with"}, {"q": "Como se escreve \"carne\" em inglês?", "op": ["meat", "milk", "wool"], "c": 0, "audio": "meat"}, {"q": "\"popsicles\" em português é:", "op": ["picolés", "biscoitos", "sanduíches"], "c": 0, "audio": "popsicles"}, {"q": "Para que serve a \"livestock farming\"?", "op": ["plantar frutas", "criar animais para ter produtos", "construir casas"], "c": 1, "audio": "Livestock farming"}, {"q": "Para dizer que você NÃO gosta de feijão, escrevo:", "op": ["I like beans.", "I don't like beans.", "How many beans?"], "c": 1, "audio": "I don't like beans."}, {"q": "\"apple\" em português é:", "op": ["maçã", "banana", "tomate"], "c": 0, "audio": "apple"}];
+var idx=0; var respostas=new Array(perguntas.length).fill(null);
+function mostra(){
+  var p=perguntas[idx];
+  document.getElementById('atual').textContent=idx+1;
+  var h='<div class="card-q"><div class="num-q">Questão '+(idx+1)+'</div><div class="enunciado">'+p.q+'</div><div class="opcoes">';
+  p.op.forEach(function(o,i){ var m=respostas[idx]===i?' marcada':''; h+='<button class="opcao'+m+'" onclick="marca('+i+')">'+o+'</button>'; });
+  h+='</div><button class="btn-prox'+(respostas[idx]!==null?' on':'')+'" id="prox" onclick="proxima()">'+(idx===perguntas.length-1?'Finalizar 🏁':'Próxima →')+'</button></div>';
+  document.getElementById('area').innerHTML=h;
+}
+function marca(i){ respostas[idx]=i; mostra(); atualizaBarra(); }
+function atualizaBarra(){ var n=respostas.filter(function(x){return x!==null;}).length; document.getElementById('barra').style.width=Math.round(n/perguntas.length*100)+'%'; document.getElementById('cont').textContent=n+' respondidas'; }
+function proxima(){ if(respostas[idx]===null)return; idx++; if(idx<perguntas.length){ mostra(); window.scrollTo({top:0,behavior:'smooth'}); } else finaliza(); }
+function finaliza(){
+  document.getElementById('area').innerHTML='';
+  var ac=0, rev='';
+  perguntas.forEach(function(p,i){
+    var certo=respostas[i]===p.c; if(certo)ac++;
+    rev+='<div class="rev-item '+(certo?'ok':'no')+'"><div class="qq">'+(i+1)+') '+p.q+'</div>'+
+      '<div class="resp">'+(certo?'✅ Você acertou: ':'❌ Você marcou: '+(respostas[i]!==null?p.op[respostas[i]]:'(nada)')+' — Correto: ')+'<b>'+p.op[p.c]+'</b></div>'+
+      '<button class="btn-ouvir" onclick="speak(\''+p.audio.replace(/'/g,"\\'")+'\')">🔊 Ouvir</button></div>';
+  });
+  var fim=document.getElementById('fim'); fim.classList.add('show');
+  var pct=Math.round(ac/perguntas.length*100);
+  var n=Math.round(ac/perguntas.length*5), est=''; for(var i=0;i<5;i++){est+=i<n?'⭐':'☆';}
+  document.getElementById('estrelas-fim').textContent=est;
+  document.getElementById('nota-fim').innerHTML='Você acertou <b>'+ac+' de '+perguntas.length+'</b> ('+pct+'%)';
+  if(ac>=22){document.getElementById('emoji-fim').textContent='🏆';document.getElementById('titulo-fim').textContent='Espetacular! Você está pronto(a)!';}
+  else if(ac>=15){document.getElementById('emoji-fim').textContent='🎉';document.getElementById('titulo-fim').textContent='Muito bom! Já sabe bastante!';}
+  else {document.getElementById('emoji-fim').textContent='💪';document.getElementById('titulo-fim').textContent='Bora revisar e tentar de novo!';}
+  document.getElementById('revisao').innerHTML=rev;
+  fim.scrollIntoView({behavior:'smooth'});
+}
+function reiniciar(){ idx=0; respostas=new Array(perguntas.length).fill(null); document.getElementById('fim').classList.remove('show'); atualizaBarra(); mostra(); window.scrollTo({top:0,behavior:'smooth'}); }
+mostra(); atualizaBarra();
+</script>
+</body>
+</html>
